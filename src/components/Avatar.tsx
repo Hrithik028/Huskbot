@@ -218,10 +218,7 @@ export function BotAvatar({ bot, size = 44, label, readable = false, ...mascotPr
   if (outcome !== "flatImage") {
     const busy = mascotProps.state === "thinking" || mascotProps.state === "working" || mascotProps.state === "loading";
     return (
-      <span
-        className="relative inline-flex shrink-0 items-center justify-center"
-        style={{ width: size, height: size }}
-      >
+      <span className="relative inline-flex shrink-0 items-center justify-center">
         <span className="pointer-events-none absolute inset-[-2px] flex items-center justify-center">
           <GeometricAvatar
             seed={bot.id || bot.name || "silas"}

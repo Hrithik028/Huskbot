@@ -130,7 +130,7 @@ describe("what's been shared", () => {
     expect(f.calls.some((call) => call.method === "DELETE")).toBe(false);
     await click("[data-shared-delete-confirm]");
     expect(f.calls.filter((call) => call.method === "DELETE")).toHaveLength(1);
-    expect($("[data-shared-removing]")!.textContent).toBe("Removing from dusk bot's servers…");
+    expect($("[data-shared-removing]")!.textContent).toBe("Removing from Silas's servers…");
     expect($("[data-shared-empty]")).not.toBeNull();
   });
 

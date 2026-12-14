@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Check, CircleAlert, KeyRound, RotateCcw, Upload } from "../icons";
 import { cn } from "@/lib/cn";
+import { friendlyError } from "@/lib/plain-error";
 import { myDefaultBot, useViewerEmail } from "@/lib/default-bot";
 import { applyMigration, listMigrationJournal, undoMigration, type MigrationJournalEntry } from "@/lib/migration-journal";
 import { useStore } from "@/state/store";
@@ -46,7 +47,7 @@ export function MigrationWizard({ onOpenConnections }: { onOpenConnections?: () 
       setIncludePresets(result.presets.length > 0);
       setStep("preview");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not read that export file.");
+      setError(friendlyError(err, "Could not read that export file."));
     } finally {
       setBusy(false);
     }
@@ -67,7 +68,7 @@ export function MigrationWizard({ onOpenConnections }: { onOpenConnections?: () 
       setIncludePresets(result.presets.length > 0);
       setStep("preview");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not parse pasted content.");
+      setError(friendlyError(err, "Could not parse pasted content."));
     } finally {
       setBusy(false);
     }
@@ -88,7 +89,7 @@ export function MigrationWizard({ onOpenConnections }: { onOpenConnections?: () 
       setJournal(listMigrationJournal());
       setStep("done");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Migration failed. Nothing partial was committed.");
+      setError(friendlyError(err, "Migration failed. Nothing partial was committed."));
     } finally {
       setBusy(false);
     }
@@ -105,7 +106,7 @@ export function MigrationWizard({ onOpenConnections }: { onOpenConnections?: () 
         if (lastEntry?.id === id) setLastEntry(null);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not undo migration.");
+      setError(friendlyError(err, "Could not undo migration."));
     } finally {
       setBusy(false);
     }
@@ -118,7 +119,7 @@ export function MigrationWizard({ onOpenConnections }: { onOpenConnections?: () 
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-col gap-0.5">
           <h3 className="m-0 text-[15px] font-medium leading-5 text-ink">Move to Silas</h3>
-          <p className="m-0 text-[12.5px] leading-[18px] text-ink-secondary">
+          <p className="m-0 text-[12px] leading-[18px] text-ink-secondary">
             Import ChatGPT or Claude exports (ZIP or JSON) or paste notes. Preview before applying; every write is journaled and undoable.
           </p>
         </div>
@@ -156,7 +157,7 @@ export function MigrationWizard({ onOpenConnections }: { onOpenConnections?: () 
                       : "bg-ink/[0.03] hover:bg-ink/[0.06]",
                   )}
                 >
-                  <span className="text-[13.5px] font-medium leading-[18px] text-ink">{item.title}</span>
+                  <span className="text-[13px] font-medium leading-[18px] text-ink">{item.title}</span>
                   <span className="text-[12px] leading-4 text-ink-secondary">{item.sub}</span>
                 </button>
               );
@@ -272,7 +273,7 @@ export function MigrationWizard({ onOpenConnections }: { onOpenConnections?: () 
 
           {preview.detectedApps.length > 0 && (
             <div data-migration-detected-apps="" className="flex flex-col gap-1.5 rounded-[14px] bg-ink/[0.04] p-3">
-              <span className="flex items-center gap-1.5 text-[12.5px] font-medium text-ink">
+              <span className="flex items-center gap-1.5 text-[12px] font-medium text-ink">
                 <KeyRound size={13} aria-hidden="true" />
                 Connected apps mentioned ({preview.detectedApps.length})
               </span>
@@ -342,7 +343,7 @@ export function MigrationWizard({ onOpenConnections }: { onOpenConnections?: () 
               data-migration-undo={lastEntry.id}
               disabled={busy}
               onClick={() => void handleUndo(lastEntry.id)}
-              className="ui-button ui-button-pill inline-flex h-8 items-center gap-1.5 px-3 text-[12.5px]"
+              className="ui-button ui-button-pill inline-flex h-8 items-center gap-1.5 px-3 text-[12px]"
             >
               <RotateCcw size={13} aria-hidden="true" />
               Undo this migration
@@ -352,14 +353,14 @@ export function MigrationWizard({ onOpenConnections }: { onOpenConnections?: () 
       )}
 
       {undoMsg && (
-        <p role="status" className="m-0 flex items-center gap-1.5 text-[12.5px] text-ink-secondary">
+        <p role="status" className="m-0 flex items-center gap-1.5 text-[12px] text-ink-secondary">
           <Check size={14} aria-hidden="true" />
           {undoMsg}
         </p>
       )}
 
       {error && (
-        <p role="alert" className="m-0 flex items-center gap-1.5 text-[12.5px] text-red-600 dark:text-red-400">
+        <p role="alert" className="m-0 flex items-center gap-1.5 text-[12px] text-red-600 dark:text-red-400">
           <CircleAlert size={14} aria-hidden="true" />
           {error}
         </p>

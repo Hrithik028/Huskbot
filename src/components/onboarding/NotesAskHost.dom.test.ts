@@ -81,7 +81,7 @@ describe("the session notes card", () => {
   it("shows on app open when the server asks, recording no at once; Share session notes turns notes on", async () => {
     await render();
     expect(card()).not.toBeNull();
-    expect(card()!.textContent).toContain("Help improve dusk bot?");
+    expect(card()!.textContent).toContain("Help improve Silas?");
     const yes = card()!.querySelector<HTMLElement>("[data-notes-yes]")!;
     expect(yes.classList.contains("bot-button")).toBe(true);
     expect(yes.style.getPropertyValue("--bot-button")).not.toBe("");

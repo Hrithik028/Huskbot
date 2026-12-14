@@ -39,7 +39,7 @@ import { useOfferedComposerFiles } from "@/lib/composer-offers";
 import { DEVS_CHOICE, MentionMenu, teammateChoices, type MentionChoice } from "./MentionMenu"; import { useTeammates } from "@/state/team-people"; import { hiddenFromSidebar, useViewerEmail } from "@/lib/default-bot";
 import { SlashCommandMenu } from "./SlashCommandMenu";
 import { MentionTextarea } from "./MentionTextarea";
-import { ComposerAttachments, ComposerAttachmentStrip, pathForFile } from "./ComposerAttachments"; import { ComposerFailedSends } from "./ComposerFailedSends"; import { ComposerUseHints } from "./FirstUseHint"; import { ComposerModelChip } from "./ModelPicker"; import { SlotGlyphGhost, type SlotGlyph } from "./ComposerSlotGlyph"; import { AttachNoticeCard, PickProblemCard, useComposerFilePickers } from "./ComposerFilePickers";
+import { ComposerAttachments, ComposerAttachmentStrip, pathForFile } from "./ComposerAttachments"; import { ComposerFailedSends } from "./ComposerFailedSends"; import { ComposerUseHints } from "./FirstUseHint"; import { SlotGlyphGhost, type SlotGlyph } from "./ComposerSlotGlyph"; import { AttachNoticeCard, PickProblemCard, useComposerFilePickers } from "./ComposerFilePickers";
 import { PointedChips } from "./app/PointedChips"; import { SetupRequestChip, setupRequestPlaceholder } from "./SetupOffer";
 import { takePointedChips } from "@/lib/pointed-chips";
 import { withoutCitationMarkers } from "@/lib/citations";
@@ -1012,7 +1012,6 @@ export const Composer = memo(function Composer({
           {!locked && !singleRow && (
             <div className={cn("flex items-center gap-1", simpleDock ? "shrink-0" : "flex-wrap")}>
               {simpleDock && <ComposerPlusMenu onAttach={pickers.files} attachChoices={pickers.choices} />}
-              {bot && !group && <ComposerModelChip key={bot.threadId} bot={bot} />}
               {/* a mode's chip shows only while it is on, so a choice made in the + menu or the bot panel stays in view */}
               {goal?.on && typedGoalText === null && <GoalToggle {...goal} compact={simpleDock} />}
               {simpleDock && approvalChoice && profile && bot && approvalModeFor(bot) !== approvalModeFor(profile) && <ApprovalChip choice={approvalChoice} />}

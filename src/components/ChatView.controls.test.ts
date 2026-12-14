@@ -317,7 +317,7 @@ describe("thread control placement", () => {
     const markup = renderToStaticMarkup(createElement(ErrorRow, { message: line, action: { label: "Open screen", onClick: () => {} } }));
     expect(markup).toContain("I can&#x27;t use this computer right now.");
     expect(markup).toContain("data-error-details-copy");
-    expect(markup).not.toContain("Only the dusk bot app");
+    expect(markup).not.toContain("Only the Silas app");
     expect(markup).toContain(">Open screen</button>");
   });
   it("directs ChatGPT plan limits to usage settings rather than repeatedly retrying", () => {
@@ -469,7 +469,7 @@ describe("thread control placement", () => {
       message: "dusk bot can't use this computer yet — embedded host failed: Screen Recording required. Relaunch dusk bot after granting any missing macOS permission.",
     }));
     expect(screen).toContain("Open Screen Recording settings");
-    expect(screen).toContain(">Relaunch dusk bot<");
+    expect(screen).toContain(">Relaunch Silas<");
     expect(screen).not.toContain("Open Accessibility settings");
     fixture.localMessage = "Accessibility required";
     const accessibility = renderToStaticMarkup(createElement(ErrorRow, {
@@ -492,7 +492,7 @@ describe("thread control placement", () => {
     expect(helper).toContain("Check again");
     expect(helper).not.toContain("Relaunch");
     fixture.localReasonCode = "remote-server";
-    expect(renderToStaticMarkup(createElement(ErrorRow, { message: "dusk bot can't use this computer yet — Screen Recording required" }))).not.toContain("Open Screen Recording settings");
+    expect(renderToStaticMarkup(createElement(ErrorRow, { message: "Silas can't use this computer yet — Screen Recording required" }))).not.toContain("Open Screen Recording settings");
     fixture.localReasonCode = "cua-driver-unavailable";
     fixture.platform = "other";
     fixture.localMessage = "";

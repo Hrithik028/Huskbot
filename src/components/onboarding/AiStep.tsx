@@ -100,7 +100,7 @@ export function AiStep({ tested, cloud = false, computerAis = [], onNext, onPick
               <Sparkles size={15} aria-hidden="true" className="shrink-0 text-ink-secondary" />
               {t("funnel.ai.silasPlanTitle")}
             </span>
-            <span className="text-[12.5px] leading-[18px] text-ink-secondary">
+            <span className="text-[12px] leading-[18px] text-ink-secondary">
               {t("funnel.ai.silasPlanSub")}
             </span>
           </button>
@@ -119,7 +119,7 @@ export function AiStep({ tested, cloud = false, computerAis = [], onNext, onPick
               <KeyRound size={15} aria-hidden="true" className="shrink-0 text-ink-secondary" />
               {t("funnel.ai.byoKeysTitle")}
             </span>
-            <span className="text-[12.5px] leading-[18px] text-ink-secondary">
+            <span className="text-[12px] leading-[18px] text-ink-secondary">
               {t("funnel.ai.byoKeysSub")}
             </span>
           </button>
@@ -130,7 +130,7 @@ export function AiStep({ tested, cloud = false, computerAis = [], onNext, onPick
         <div
           role="status"
           data-funnel-plan-notice=""
-          className="mb-4 flex w-full flex-wrap items-center justify-between gap-2 rounded-[14px] bg-ink/[0.045] px-4 py-2.5 text-start text-[12.5px] leading-[18px] text-ink-secondary"
+          className="mb-4 flex w-full flex-wrap items-center justify-between gap-2 rounded-[14px] bg-ink/[0.045] px-4 py-2.5 text-start text-[12px] leading-[18px] text-ink-secondary"
         >
           <span>
             Silas plan checkout opens in your browser — you can also continue right now with your own keys or the free fallback.

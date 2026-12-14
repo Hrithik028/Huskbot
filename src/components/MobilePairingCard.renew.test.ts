@@ -70,11 +70,11 @@ it("opens Android's link page with the APK download beside the same qr", async (
   expect(minted).toBe(1);
   const steps = host.querySelector("[data-phone-steps=android]")!;
   expect(steps.querySelectorAll(":scope > li")).toHaveLength(2);
-  expect(steps.textContent).toContain("Get the dusk bot app");
+  expect(steps.textContent).toContain("Get the Silas app");
   const apk = steps.querySelector("[data-phone-apk]")!;
   expect(apk.getAttribute("href")).toBe("https://dusk.bot/download#android");
   expect(apk.textContent).toBe("Download");
-  expect(apk.getAttribute("aria-label")).toBe("Download dusk bot for Android");
+  expect(apk.getAttribute("aria-label")).toBe("Download Silas for Android");
   expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/pair#m=offer1&c=ABCDEFGH0001");
 });
 
@@ -92,14 +92,14 @@ it("always opens on the phone picker, then shows the iPhone's two numbered steps
   expect(host.querySelector("[data-phone-qr]")?.getAttribute("data-phone-qr")).toBe("https://dusk.bot/m/pair#m=offer1&c=ABCDEFGH0001");
   const steps = host.querySelector("[data-phone-steps=ios]")!;
   expect(steps.querySelectorAll(":scope > li")).toHaveLength(2);
-  expect(steps.textContent).toContain("Get the dusk bot app");
+  expect(steps.textContent).toContain("Get the Silas app");
   expect(steps.textContent).toContain("Open it and scan the QR code, or type the code");
   expect(host.querySelector("[data-phone-card] [data-phone-code]"), "the code sits in the card under the qr").not.toBeNull();
   expect(host.querySelector("[data-phone-code]")?.textContent).toBe("ABCD EFGH 0001");
   const store = host.querySelector("[data-phone-app-store]")!;
   expect(store.getAttribute("href")).toBe("https://apps.apple.com/app/id6834725640");
   expect(store.textContent).toBe("App Store");
-  expect(store.getAttribute("aria-label")).toBe("Get dusk bot on the App Store");
+  expect(store.getAttribute("aria-label")).toBe("Get Silas on the App Store");
   expect(store.querySelector("[data-store-mark]"), "a plain Apple glyph, not the pixel art").toBeNull();
   expect(host.textContent).toContain("Waiting for your phone");
   await click("[data-pairing-back]");
@@ -381,7 +381,7 @@ describe("no way for a phone to reach this workspace", () => {
     await mount({ remote: false });
     await flush();
     const notice = host.querySelector("[data-pairing-failed]")!;
-    expect(notice.textContent).toContain("Sign in to your dusk bot account so your phone can reach this computer from anywhere.");
+    expect(notice.textContent).toContain("Sign in to your Silas account so your phone can reach this computer from anywhere.");
     expect(notice.textContent).not.toMatch(/cannot reach this workspace|public address/);
     await click("[data-pairing-failed] [data-phone-new-code]");
     expect(signIn).toHaveBeenCalledOnce();
@@ -442,7 +442,7 @@ describe("the Mac app's own account", () => {
     bridge.signIn.mockImplementation(() => new Promise<void>((resolve) => { release = resolve; }));
     await mount({ remote: false });
     expect(bridge.signIn).toHaveBeenCalledOnce();
-    expect(host.querySelector("[data-phone-log-in-first]")?.textContent).toBe("To connect your phone, log in to dusk bot");
+    expect(host.querySelector("[data-phone-log-in-first]")?.textContent).toBe("To connect your phone, log in to Silas");
     expect(host.querySelector("[data-phone-flow=platform]")).not.toBeNull();
     expect(host.querySelector("[data-phone-qr]")).toBeNull();
     expect(minted).toBe(0);

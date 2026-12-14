@@ -225,7 +225,7 @@ describe("pairing when the hosted secure service is not there", () => {
     await startPairing({ ...fake, bridge: { ...fake.bridge, phoneRelay: relay } as typeof fake.bridge });
 
     await vi.waitFor(() => expect(text()).toContain("Pair from anywhere"));
-    expect(text()).toContain("Sign in to your dusk bot account to pair from anywhere");
+    expect(text()).toContain("Sign in to your Silas account to pair from anywhere");
     expect(button("Sign in")).not.toBeNull();
     expect(button("Use Wi-Fi")).not.toBeNull();
     expect(text()).not.toMatch(/Secure access|isn’t offered|Tailscale/);
@@ -237,8 +237,8 @@ describe("pairing when the hosted secure service is not there", () => {
     const fake = desktop();
     fake.noHostedService();
     const relay = {
-      state: vi.fn(async () => ({ status: "error" as const, code: "unreachable", message: "dusk bot could not reach its relay." })),
-      ready: vi.fn(async () => ({ status: "error" as const, code: "unreachable", message: "dusk bot could not reach its relay." })),
+      state: vi.fn(async () => ({ status: "error" as const, code: "unreachable", message: "Silas could not reach its relay." })),
+      ready: vi.fn(async () => ({ status: "error" as const, code: "unreachable", message: "Silas could not reach its relay." })),
     };
     await startPairing({ ...fake, bridge: { ...fake.bridge, phoneRelay: relay } as typeof fake.bridge });
 

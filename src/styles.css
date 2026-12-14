@@ -25,10 +25,6 @@
   --font-silas-pixel: "Pixelify Sans", var(--font-silas-sans);
 }
 
-body {
-  font-family: var(--font-silas-sans);
-}
-
 .silas-pixel-tag {
   font-family: var(--font-silas-pixel);
   letter-spacing: 0.02em;
@@ -1557,7 +1553,7 @@ body,
 body {
   background-color: var(--color-app);
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-silas-sans);
   /* Chromium on macOS thickens every stem under the default (`auto`)
      smoothing, so regular text reads close to semibold on dark skins.
      Windows ignores both properties. */
