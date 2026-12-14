@@ -39,7 +39,7 @@ import { useOfferedComposerFiles } from "@/lib/composer-offers";
 import { DEVS_CHOICE, MentionMenu, teammateChoices, type MentionChoice } from "./MentionMenu"; import { useTeammates } from "@/state/team-people"; import { hiddenFromSidebar, useViewerEmail } from "@/lib/default-bot";
 import { SlashCommandMenu } from "./SlashCommandMenu";
 import { MentionTextarea } from "./MentionTextarea";
-import { ComposerAttachments, ComposerAttachmentStrip, pathForFile } from "./ComposerAttachments"; import { ComposerFailedSends } from "./ComposerFailedSends"; import { AttachNoticeCard, PickProblemCard, useComposerFilePickers } from "./ComposerFilePickers";
+import { ComposerAttachments, ComposerAttachmentStrip, pathForFile } from "./ComposerAttachments"; import { ComposerFailedSends } from "./ComposerFailedSends"; import { ComposerUseHints } from "./FirstUseHint"; import { ComposerModelChip } from "./ModelPicker"; import { SlotGlyphGhost, type SlotGlyph } from "./ComposerSlotGlyph"; import { AttachNoticeCard, PickProblemCard, useComposerFilePickers } from "./ComposerFilePickers";
 import { PointedChips } from "./app/PointedChips"; import { SetupRequestChip, setupRequestPlaceholder } from "./SetupOffer";
 import { takePointedChips } from "@/lib/pointed-chips";
 import { withoutCitationMarkers } from "@/lib/citations";
@@ -124,16 +124,7 @@ interface ComposerDraftSnapshot extends ComposerSendSnapshot {
   quote: string | null;
 }
 
-type SlotGlyph = "waveform" | "mic" | "arrow-up" | "stop";
 export { SEND_HOLD_MAX_MS } from "./use-send-hold";
-
-function SlotGlyphGhost({ glyph, ink }: { glyph: SlotGlyph; ink: string }) {
-  return (
-    <span aria-hidden="true" data-composer-glyph-ghost className="pointer-events-none absolute bottom-0 right-0 z-[1] flex size-7 items-center justify-center" style={{ color: ink }}>
-      {glyph === "stop" ? <span aria-hidden className="composer-glyph-out block size-[10px] rounded-[2.5px] bg-current" /> : <Icon name={glyph} variant="filled" size={16} className="composer-glyph-out" />}
-    </span>
-  );
-}
 
 export const Composer = memo(function Composer({
   bot: profile,
@@ -985,6 +976,7 @@ export const Composer = memo(function Composer({
           uploadFile={uploadFile}
         />
         <NotesWaitingLine botId={group ? undefined : bot?.id} />
+        {!locked && <ComposerUseHints busy={busy} queued={queuedMessages.length > 0} />}
         <QueuedComposerMessages
           items={queuedMessages}
           oneThreadPerBot={state.config?.cloudStarter === true}
@@ -1020,6 +1012,7 @@ export const Composer = memo(function Composer({
           {!locked && !singleRow && (
             <div className={cn("flex items-center gap-1", simpleDock ? "shrink-0" : "flex-wrap")}>
               {simpleDock && <ComposerPlusMenu onAttach={pickers.files} attachChoices={pickers.choices} />}
+              {bot && !group && <ComposerModelChip key={bot.threadId} bot={bot} />}
               {/* a mode's chip shows only while it is on, so a choice made in the + menu or the bot panel stays in view */}
               {goal?.on && typedGoalText === null && <GoalToggle {...goal} compact={simpleDock} />}
               {simpleDock && approvalChoice && profile && bot && approvalModeFor(bot) !== approvalModeFor(profile) && <ApprovalChip choice={approvalChoice} />}

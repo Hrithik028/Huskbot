@@ -7,11 +7,13 @@ import { track } from "@/lib/analytics";
 import { myDefaultBot, useViewerEmail } from "@/lib/default-bot";
 import { bringChosen, forgetBringRun, localFinds, useBringRun, type LocalFind } from "@/lib/first-run-import";
 import { t } from "@/lib/i18n";
+import { openSettings } from "@/lib/open-settings";
 import { detectSetupWithin, localSetupImport, setupImportApi, type SetupImportClient } from "@/lib/setup-import";
 import { useStore } from "@/state/store";
 import type { SetupDetection } from "../../shared/setup-import";
 import { useBotMove } from "./BringBots";
 import { BringIn, useBringChoice } from "./BringIn";
+import { MigrationWizard } from "./MigrationWizard";
 
 const LOOK_MS = 4_000;
 
@@ -44,6 +46,7 @@ export function ImportSettings({ client = setupImportApi }: { client?: SetupImpo
 
   return (
     <section data-import-section="bring" className="flex flex-col gap-4 px-1 pt-1">
+      <MigrationWizard onOpenConnections={() => dispatch(openSettings("connections"))} />
       <p className="m-0 text-pretty text-[13px] leading-[18px] text-ink-secondary">{choice.found ? t("bring.sub") : t("bring.subNone")}</p>
       <BringIn finds={finds} choice={choice} grokWaiting={move.plan?.grokWaiting ?? []} run={run} onImport={(find) => bring([find])} />
     </section>
