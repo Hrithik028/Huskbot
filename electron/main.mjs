@@ -1,7 +1,7 @@
 import { carryLegacySafeStorageKey, DATA_DIR_NAMES, dataDirFor, devAppName, fromLegacyLink, LEGACY } from "./legacy-names.mjs";
 import { syncHookOrigin } from "./hook-origin.mjs";
 import { createCloudGone } from "./cloud-gone.mjs";
-import { app, autoUpdater, BrowserWindow, Tray, WebContentsView, clipboard, desktopCapturer, dialog, globalShortcut, ipcMain, Menu, nativeImage, net, Notification, powerMonitor, powerSaveBlocker, safeStorage, screen, session, shell, systemPreferences, utilityProcess, nativeTheme } from "electron";
+import { app, BrowserWindow, Tray, WebContentsView, clipboard, desktopCapturer, dialog, globalShortcut, ipcMain, Menu, nativeImage, net, Notification, powerMonitor, powerSaveBlocker, safeStorage, screen, session, shell, systemPreferences, utilityProcess, nativeTheme } from "electron";
 import { createRequire } from "node:module";
 import { randomBytes, randomUUID } from "node:crypto";
 import fs from "node:fs";
@@ -97,12 +97,12 @@ import {
 import capabilitiesModule from "./capabilities.cjs";
 import environmentsModule from "./environments.cjs";
 import localOriginModule from "./local-origin.cjs"; import { createLocalOriginAnswer } from "./local-origin-answer.mjs";
-import { aboutPanelOptions, buildApplicationMenu } from "./menu.mjs"; import { installDesktopBots } from "./desktop-bots.mjs"; import { installReloadKeys } from "./reload-keys.mjs"; import { startDesktopErrorReporting } from "./desktop-errors.mjs"; import { createUpdateNotice } from "./update-notice.mjs"; import { createAppUpdater, createPolicyGuard, storedBucket, developerIdSigned, macBundleId, quietNow, squirrelBytes, squirrelInstaller, justUpdated, updatePlace, setupIn, setupSources, DOWNLOAD_PAGE } from "./app-update.mjs"; import { nsisInstaller, startAfterWindowsInstall, TRIED, windowsPlace } from "./app-update-windows.mjs"; import { appImageUpdates, swappedVersion } from "./app-update-linux.mjs"; import { createAppImageMenuEntry, installAppImageMenuEntry } from "./appimage-menu-entry.mjs"; import { quietSignals } from "./update-when-quiet-main.mjs"; import { createDemoUpdater, demoUpdateFlag } from "./app-update-demo.mjs";
+import { aboutPanelOptions, buildApplicationMenu } from "./menu.mjs"; import { installDesktopBots } from "./desktop-bots.mjs"; import { installReloadKeys } from "./reload-keys.mjs"; import { startDesktopErrorReporting } from "./desktop-errors.mjs"; import { DOWNLOAD_PAGE } from "./app-update.mjs"; import { startAfterWindowsInstall } from "./app-update-windows.mjs"; import { createAppImageMenuEntry, installAppImageMenuEntry } from "./appimage-menu-entry.mjs"; import { createDemoUpdater, demoUpdateFlag } from "./app-update-demo.mjs";
 import { acquireDataDirLease } from "./data-dir-lease.mjs";
 import { offerMoveToApplications } from "./move-to-applications.mjs";
 import { switchLocalEnvironment } from "./environment-switch.mjs";
 import { createManagedDesktopClient, createManagedDesktopRelay, createManagedDesktopStore } from "./managed-desktop.mjs";
-import { analyticsAllowed, createProductEvents } from "./product-events.mjs"; import { crashProps, createExperienceRelay, exitWord, updateFailStage } from "./experience-relay.mjs"; import { UTILITY_NAMES } from "./utility-names.mjs"; import { createUsageNotes } from "./usage-notes.mjs"; import { createStderrTail, exitCodeText, stoppedText } from "./process-exit.mjs"; import { companionExit } from "./companion-exit.mjs";
+import { analyticsAllowed, createProductEvents } from "./product-events.mjs"; import { crashProps, createExperienceRelay, exitWord } from "./experience-relay.mjs"; import { UTILITY_NAMES } from "./utility-names.mjs"; import { createUsageNotes } from "./usage-notes.mjs"; import { createStderrTail, exitCodeText, stoppedText } from "./process-exit.mjs"; import { companionExit } from "./companion-exit.mjs";
 import { createAccountErrors } from "./account-errors.mjs";
 import { CHECKOUT_SOURCES, cloudMenuSublabel, cloudTarget, createCloudAccountClient, createCloudAccountStore } from "./cloud-account.mjs"; import { isAppLink } from "./cloud-signin.mjs";
 import { ACCOUNT_PAGES, installCloudPlanIpc } from "./cloud-plan-ipc.mjs";
@@ -244,7 +244,7 @@ if (!app.isPackaged && process.platform === "darwin") {
 }
 
 if (!app.requestSingleInstanceLock()) {
-  console.log("[desktop] dusk bot is already running: focusing that window");
+  console.log("[desktop] Silas is already running: focusing that window");
   process.exit(0);
 }
 
@@ -1187,7 +1187,7 @@ async function runCompanyBackup(kind, input, scheduled = null) {
     const status = await localBackupStatus(proc);
     if (status.pendingRestore) {
       publishCompanyBackupState({ busy: false, pendingRestore: true });
-      throw new Error("Restart dusk bot to finish the pending restore before starting another backup operation.");
+      throw new Error("Restart Silas to finish the pending restore before starting another backup operation.");
     }
     if (status.busy) throw companyBackupDeferred();
     const transfers = createCompanyBackups({
@@ -1371,7 +1371,7 @@ async function startServerPackaged() {
       stranded: (candidate) => strandedServerOn(candidate, { execPath: process.execPath }),
       log: slog,
     });
-    if (busy.length && !told) { told = true; startupScreen?.status("Another app is using dusk bot's port, so it's opening on a free one"); }
+    if (busy.length && !told) { told = true; startupScreen?.status("Another app is using Silas's port, so it's opening on a free one"); }
     for (const taken of busy) skipped.add(taken);
     const started = await startServerOn(port);
     if (started.proc) {
@@ -1461,7 +1461,7 @@ function notifyDesktopViewer(open) {
 }
 
 function openDesktopViewer(owner, rawUrl, rawTitle, contextId) {
-  if (!owner || owner.isDestroyed()) throw new Error("The dusk bot window is unavailable");
+  if (!owner || owner.isDestroyed()) throw new Error("The Silas window is unavailable");
   const url = desktopViewerUrl(rawUrl);
   const titleCandidate = Object.prototype.toString.call(rawTitle) === "[object String]" ? rawTitle.trim() : "";
   const title = titleCandidate ? titleCandidate.slice(0, 80) : "Live desktop";
@@ -1553,7 +1553,7 @@ function openDesktopViewer(owner, rawUrl, rawTitle, contextId) {
 }
 
 function ensureDesktopWorkspace(owner) {
-  if (!owner || owner.isDestroyed()) throw new Error("The dusk bot window is unavailable");
+  if (!owner || owner.isDestroyed()) throw new Error("The Silas window is unavailable");
   if (desktopWorkspaceManager) {
     if (desktopWorkspaceOwner !== owner) {
       throw new Error("The two-desktop view belongs to another app window");
@@ -1789,7 +1789,7 @@ async function switchLocalEnvironmentTo(targetDir, targetId, quiet = false, { st
   const failedSwitch = () => {
     if (!quiet) dialog.showErrorBox(
       "Could not switch environments",
-      "dusk bot could not switch to that environment. The app log has the details.",
+      "Silas could not switch to that environment. The app log has the details.",
     );
     return { ok: false, error: "switch-failed" };
   };
@@ -2034,7 +2034,7 @@ async function connectHostedWorkspace(input, name) {
     throw new Error("Enter an HTTPS server address or a full pairing link. Keep the pairing code after #, not in the URL query.");
   }
   if (isThisAppsServer(link.origin, SERVER_PORT)) {
-    throw new Error("That link is this computer's own dusk bot; on your computer run ssh -N -L 8790:127.0.0.1:8799 you@your-server, then paste http://127.0.0.1:8790 with the code.");
+    throw new Error("That link is this computer's own Silas; on your computer run ssh -N -L 8790:127.0.0.1:8799 you@your-server, then paste http://127.0.0.1:8790 with the code.");
   }
   const host = new URL(link.origin).host;
   const { response } = await dialog.showMessageBox({
@@ -3391,7 +3391,7 @@ app.whenReady().then(async () => {
       persistEnvironments({ ...environmentsState, activeId: LOCAL_ID }, "unusable");
       dialog.showErrorBox(
         "The environment's folder is missing",
-        `${boot.missingDir} is not there anymore, so dusk bot came up on this computer's default data folder instead. Restore or remount that folder, then choose the environment again from the Server menu.`,
+        `${boot.missingDir} is not there anymore, so Silas came up on this computer's default data folder instead. Restore or remount that folder, then choose the environment again from the Server menu.`,
       );
     }
     bootDataDir = boot.dataDir === desktopDataDir() ? startFolder() : boot.dataDir;
@@ -3405,8 +3405,8 @@ app.whenReady().then(async () => {
       runningDataDir = bootDataDir;
     } catch (error) {
       dialog.showErrorBox(
-        "dusk bot could not start safely",
-        error?.message ?? "Another process is using this dusk bot data folder.",
+        "Silas could not start safely",
+        error?.message ?? "Another process is using this Silas data folder.",
       );
       app.quit();
       return;
@@ -3514,7 +3514,7 @@ app.whenReady().then(async () => {
     activeRemoteMicrophone: () => activeEnvironment(environmentsState)?.microphone === true,
     askRemoteMicrophone,
     homeOrigin: () => homeWindow.placeOrigin(),
-  }); startDesktopErrorReporting({ app, prefs: desktopPrefs }); if (app.isPackaged) appImageMenuEntry.sync(); if (!app.isPackaged) startDemoUpdates(); else startAppUpdates(createUpdateNotice({ request: localServerRequest, open: url => void shell.openExternal(url), memory: jsonFile(path.join(app.getPath("userData"), "update-notice.json")), held: noticePolicy().held, log: slog, notify: ({ title, body, click }) => { if (!Notification.isSupported()) return; const note = new Notification({ title, body }); note.on("click", click); note.show(); } }));
+  }); startDesktopErrorReporting({ app, prefs: desktopPrefs }); if (app.isPackaged) appImageMenuEntry.sync(); if (!app.isPackaged) startDemoUpdates();
   session.defaultSession.setPermissionRequestHandler(appPermissions.request);
   session.defaultSession.setPermissionCheckHandler(appPermissions.check);
   // The driver starts once the window shows (30 s at the latest), so it does not slow the server's start; capabilities wait for it meanwhile. A failed start never starts it.
@@ -3574,8 +3574,8 @@ app.whenReady().then(async () => {
             runningDataDir = desktopDataDir();
           } catch (error) {
             dialog.showErrorBox(
-              "dusk bot could not start safely",
-              error?.message ?? "Another process is using this dusk bot data folder.",
+              "Silas could not start safely",
+              error?.message ?? "Another process is using this Silas data folder.",
             );
             app.quit();
             return;
@@ -3584,12 +3584,12 @@ app.whenReady().then(async () => {
           if (retried) {
             dialog.showErrorBox(
               "The environment was unhealthy",
-              `dusk bot could not start on ${bootDataDir} and came up on this computer's default data folder instead. Choose that environment again from the Server menu once it is available.`,
+              `Silas could not start on ${bootDataDir} and came up on this computer's default data folder instead. Choose that environment again from the Server menu once it is available.`,
             );
           } else {
             dialog.showErrorBox(
-              "dusk bot could not start",
-              `dusk bot could not start on ${bootDataDir} or on this computer's default data folder. Check that both folders are readable, then start the app again.`,
+              "Silas could not start",
+              `Silas could not start on ${bootDataDir} or on this computer's default data folder. Check that both folders are readable, then start the app again.`,
             );
             app.quit();
           }
@@ -3692,40 +3692,6 @@ function startDemoUpdates() {
   if (!fs.existsSync(flag)) return;
   appUpdater = createDemoUpdater({ flag, relaunch: relaunchAfterDesktopRemoteChange, onState: tellAppUpdate }); appUpdateMode = "self";
   appUpdater.start();
-}
-/* the notice reads the same policy and bucket as the updater, so a release the updater holds back is not told either */ function noticePolicy() { return createPolicyGuard({ bucket: () => storedBucket(path.join(app.getPath("userData"), "update-bucket.json")), serverRuns: linkedServerVersion }); }
-function linkedServerVersion() { try { return vpsLink.view().compat?.server ?? null; } catch { return null; } }
-function startAppUpdates(notice) {
-  const updateDir = path.join(app.getPath("userData"), "app-update");
-  const installedHere = () => (process.env.APPIMAGE ? swappedVersion(updateDir) === app.getVersion() : fs.existsSync(path.join(updateDir, process.platform === "win32" ? `DuskBot-${app.getVersion()}-setup.exe` : `DuskBot-${app.getVersion()}-${process.arch}.zip`)));
-  if (justUpdated(jsonFile(path.join(app.getPath("userData"), "app-version.json")), app.getVersion(), installedHere)) {
-    appUpdatedTo = app.getVersion();
-    try { productEvents.action("app_updated", { how: installedHere() ? "self" : "manual" }); } catch {}
-  }
-  const onFailed = (message, info) => productEvents.action("update_failed", { stage: info?.stage ?? updateFailStage(message), reason: info?.reason });
-  const signals = quietSignals({ focused: () => Boolean(BrowserWindow.getFocusedWindow()), powerMonitor, window: () => mainWindow, lastInput: () => oneHome.lastInput(), local: localServerRequest, place: () => null,
-    cloudFetch: cloudFetch, asleep: () => true, busy: () => (speechBusy() ? "dictation" : null) });
-  if (process.platform === "win32") windowsInstaller = nsisInstaller({ dir: updateDir, current: app.getVersion(), quit: () => app.quit(), log: slog });
-  const own = windowsInstaller ? { platform: "win32", signed: async () => true, blocked: async () => windowsPlace(app.getPath("exe")), asset: setupIn, sources: setupSources, keep: [TRIED], installer: windowsInstaller } : process.platform === "linux" && process.env.APPIMAGE ? appImageUpdates({ app, dir: updateDir, log: slog }) : null;
-  if (own) {
-    appUpdateMode = "self";
-    appUpdater = createAppUpdater({ current: app.getVersion(), arch: process.arch, dir: updateDir, ...own, quiet: (o) => quietNow(signals, undefined, o), fallback: notice, log: slog, onState: tellAppUpdate, onFailed, serverRuns: linkedServerVersion });
-    appUpdater.start();
-    powerMonitor.on("resume", () => appUpdater?.soon?.());
-    return;
-  }
-  if (process.platform !== "darwin") {
-    notice.start();
-    appUpdater = createAppUpdater({ current: app.getVersion(), arch: process.arch, dir: updateDir, installs: false, platform: process.platform, appImage: Boolean(process.env.APPIMAGE), fallback: { check: async () => null }, log: slog, onState: tellAppUpdate, onFailed });
-    appUpdater.start();
-    return;
-  }
-  const bundle = path.resolve(path.dirname(app.getPath("exe")), "..", ".."), bundleId = macBundleId(bundle);
-  appUpdateMode = "self";
-  appUpdater = createAppUpdater({ current: app.getVersion(), arch: process.arch, dir: updateDir, signed: () => developerIdSigned(bundle), blocked: async () => updatePlace(bundle),
-    installer: squirrelInstaller({ autoUpdater, unpacked: since => squirrelBytes(os.tmpdir(), bundleId, since) }), awake: () => { const id = powerSaveBlocker.start("prevent-app-suspension"); return () => { if (powerSaveBlocker.isStarted(id)) powerSaveBlocker.stop(id); }; }, quiet: (o) => quietNow(signals, undefined, o), fallback: notice, log: slog, onState: tellAppUpdate, onFailed, serverRuns: linkedServerVersion });
-  appUpdater.start();
-  powerMonitor.on("resume", () => appUpdater?.soon?.());
 }
 ipcMain.handle("app-update:state", localOrAppPage("app-update:state", appUpdateState));
 ipcMain.handle("app-update:restart", localOrAppPage("app-update:restart", () => appUpdater?.restart() ?? false));

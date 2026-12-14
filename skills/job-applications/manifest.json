@@ -1,0 +1,29 @@
+{
+  "id": "job-applications",
+  "name": "Job applications",
+  "version": "1.0.0",
+  "description": "Find early-career roles on employer job boards, skip ones already in the application tracker, and prepare each application in the bot's own browser for the person to submit.",
+  "defaultEnabled": true,
+  "triggerTerms": [
+    "job board",
+    "job search",
+    "job hunt",
+    "job listing",
+    "job ad",
+    "job application",
+    "new jobs",
+    "find me jobs",
+    "find jobs",
+    "roles to apply",
+    "apply for",
+    "apply to",
+    "applying for",
+    "linkedin",
+    "seek.com",
+    "graduate role",
+    "grad role",
+    "internship",
+    "cover letter"
+  ],
+  "requiredCapabilities": []
+}

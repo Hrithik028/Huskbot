@@ -6,9 +6,6 @@ import { locales } from "./index";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 
-/** The two lines that send the person to System Settings, which lists the app by its bundle name, "Dusk Bot". */
-const SETTINGS_NAME = new Set(["composer.dictation.micFailed", "computer.problem.localMac"]);
-
 /** Words people read outside the locale packs: the OS prompt, the site's titles and the Linux installer's lines. */
 const SHOWN = [
   "src/lib/user-presence.ts", "apps/site/public/app/index.html", "apps/site/public/dev/index.html",
@@ -17,10 +14,10 @@ const SHOWN = [
 // a path or the bundle itself (Dusk Bot.app, Logs/Dusk Bot), and comments, keep the bundle's name
 const NOT_SHOWN = /^\s*(?:#|\/\/|\/?\*)|Dusk Bot\.app|\/Dusk Bot\b/;
 
-describe("the name is dusk bot, lowercase", () => {
-  it("in every locale, except where it names the app as System Settings lists it", () => {
+describe("the app is called Silas", () => {
+  it("in every locale", () => {
     const offending = Object.entries(locales).flatMap(([code, pack]) => Object.entries(pack)
-      .filter(([key, value]) => /dusk bot/i.test(value ?? "") && /Dusk Bot|Dusk bot|dusk Bot/.test(value!) && !SETTINGS_NAME.has(key))
+      .filter(([, value]) => /dusk bot/i.test(value ?? ""))
       .map(([key]) => `${code}:${key}`));
     expect(offending).toEqual([]);
   });
