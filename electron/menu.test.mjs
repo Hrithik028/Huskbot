@@ -141,9 +141,9 @@ describe("buildApplicationMenu", () => {
   it.each(["darwin", "linux", "win32"])("has a Help menu with the docs, what's new and support on %s", async platform => {
     const { shell } = await import("electron");
     const help = build(platform).find((entry) => entry.role === "help");
-    expect(help.submenu.filter((entry) => entry.label).map((entry) => entry.label)).toEqual(["dusk bot help", "What's new", "Contact support"]);
+    expect(help.submenu.filter((entry) => entry.label).map((entry) => entry.label)).toEqual(["Silas help", "What's new", "Contact support"]);
     for (const entry of help.submenu) entry.click?.();
-    expect(shell.openExternal.mock.calls.slice(-3).map(([url]) => url)).toEqual(["https://dusk.bot/docs", "https://dusk.bot/changelog", "mailto:hello@dusk.bot"]);
+    expect(shell.openExternal.mock.calls.slice(-3).map(([url]) => url)).toEqual(["https://github.com/Hrithik028/Huskbot", "https://dusk.bot/changelog", "mailto:hello@dusk.bot"]);
   });
 
   it.each(["darwin", "linux", "win32"])("makes text bigger with ⌘= or Ctrl+= as well as ⌘+, and smaller and back on %s", platform => {
