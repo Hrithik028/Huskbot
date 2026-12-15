@@ -259,8 +259,8 @@ it("binds a fresh volume to its machine and refuses anyone else's data", () => {
 it("a new home on a kept volume clears the data-directory lease the previous machine left, once the volume is confirmed its own, and never this machine's or another Cloud's (2026-10-23)", () => {
   const home = directory(), dataDir = cloudHomeDataDir({}, home);
   // The image runs on Linux, so the server is given a POSIX path; here only where it sits under the home is the point.
-  expect(relative(home, dataDir)).toBe(".duskbot");
-  expect(cloudHomeDataDir({}, "/data")).toBe("/data/.duskbot");
+  expect(relative(home, dataDir)).toBe(".silas");
+  expect(cloudHomeDataDir({}, "/data")).toBe("/data/.silas");
   expect(cloudHomeDataDir({ DUSK_DATA_DIR: "/elsewhere" }, home)).toBe("/elsewhere");
   mkdirSync(join(home, "lost+found"));
   const locked: string[] = [];
@@ -346,7 +346,7 @@ it("gives the edge only its routing name and the server the contract, never a se
     DUSK_CLOUD_X_TOKEN: `dusk_xd_${"x".repeat(43)}` };
   const config = cloudHomeConfiguration(contract())!;
   const { server, edge, secrets } = cloudHomeChildEnvironments(config, { ...contract(), ...relay, PATH: "/usr/bin" }, "/data");
-  expect(server).toMatchObject({ HOME: "/data", DUSK_DATA_DIR: "/data/.duskbot", NODE_COMPILE_CACHE: "/data/.duskbot/cache/node-compile", DUSK_PORT: "8799", DUSK_WEBHOOK_PORT: "8800",
+  expect(server).toMatchObject({ HOME: "/data", DUSK_DATA_DIR: "/data/.silas", NODE_COMPILE_CACHE: "/data/.silas/cache/node-compile", DUSK_PORT: "8799", DUSK_WEBHOOK_PORT: "8800",
     DUSK_PUBLIC_URL: "https://dusk-u-1a2b3c4d5e6f.fly.dev", DUSK_WEBHOOK_PUBLIC_URL: "https://dusk-u-1a2b3c4d5e6f.fly.dev", DUSK_CLOUD_SECRETS_FD: "3" });
   // The bot box switch reaches the server; an unknown name does not.
   expect(cloudHomeChildEnvironments(config, { ...contract(), PATH: "/usr/bin", DUSK_BOT_BOX: "0", DUSK_SOMETHING_ELSE: "x" }, "/data").server).toMatchObject({ DUSK_BOT_BOX: "0" });

@@ -39,6 +39,7 @@ export declare function fromLegacyLink(link: string): string;
 export declare function migrateLegacyStorage(storage: Storage | null | undefined): number;
 interface MoveOptions { fs?: typeof import("node:fs"); markers?: readonly string[]; now?: () => number; log?: (line: string) => void }
 export declare function migrateLegacyDir(next: string, old: string, options?: MoveOptions): string;
+export declare const DATA_DIR_NAME: ".silas";
 export declare function defaultDataDir(home: string, options?: MoveOptions): string;
 export declare function dataDirFor(configured: string | undefined, home: string, options?: MoveOptions): string;
 export declare function defaultCompanionDir(home: string, options?: MoveOptions): string;

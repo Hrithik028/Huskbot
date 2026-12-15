@@ -6,6 +6,7 @@ import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { chmodSync, chownSync, closeSync, existsSync, openSync, readFileSync, realpathSync, statSync, type Stats } from "node:fs";
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { DATA_DIR_NAME } from "../electron/legacy-names.mjs";
 import {
   CLOUD_SECRETS_FD_ENV, cloudHomeConfiguration, cloudHomeHost, cloudHomeSecrets, prepareCloudHomeVolume,
   withoutCloudSecrets, type CloudHomeConfig,
@@ -74,7 +75,7 @@ export function edgeClientAddress(env: NodeJS.ProcessEnv): { DUSK_CLOUD_EDGE_CLI
 
 /** The server's data directory on the volume, a POSIX path as the home runs in a Linux image. */
 export function cloudHomeDataDir(env: NodeJS.ProcessEnv, home: string): string {
-  return env.DUSK_DATA_DIR || posix.join(home, ".duskbot");
+  return env.DUSK_DATA_DIR || posix.join(home, DATA_DIR_NAME);
 }
 
 /** flock(1)'s exit status when another process holds the lock (its --conflict-exit-code). */
