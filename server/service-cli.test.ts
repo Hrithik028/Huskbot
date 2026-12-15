@@ -76,9 +76,9 @@ describe("duskbot service", () => {
     expect(out.join("\n")).toContain("systemctl --user disable --now duskbot-sentinel.timer");
 
     // Windows gets a schtasks line, with the platform's own folder as --out
-    expect(runServiceCommand({ ...base, sentinelOut: undefined, platform: "win32", dataDir: "C:\\Users\\maus\\.duskbot", home: "C:\\Users\\maus", env: {} }, io)).toBe(1);
+    expect(runServiceCommand({ ...base, sentinelOut: undefined, platform: "win32", dataDir: "C:\\Users\\maus\\.silas", home: "C:\\Users\\maus", env: {} }, io)).toBe(1);
     expect(err.join("\n")).toContain('schtasks /Create /SC MINUTE /MO 2 /TN "dusk bot Sentinel" /TR "\\"/usr/bin/node\\" \\"/usr/lib/node_modules/duskbot/cli.js\\" \\"sentinel\\"');
-    expect(err.join("\n")).toContain("\\\"--out\\\" \\\"C:\\Users\\maus\\AppData\\Local\\duskbot-sentinel\\\"");
+    expect(err.join("\n")).toContain("\\\"--out\\\" \\\"C:\\Users\\maus\\AppData\\Local\\silas-sentinel\\\"");
   });
 
   // Simulates a Linux install with the host's paths; on Windows those are backslash paths no Linux unit has.
