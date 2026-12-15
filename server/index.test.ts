@@ -1151,7 +1151,7 @@ describe("harness HTTP API", () => {
 
   it("restores a live unanswered provider question after a server restart", async () => {
     const isolatedHome = mkdtempSync(join(tmpdir(), "dusk-question-restart-"));
-    const isolatedData = join(isolatedHome, ".duskbot");
+    const isolatedData = join(isolatedHome, ".silas");
     const isolatedStatic = join(isolatedHome, "static");
     const isolatedDump = join(isolatedHome, "fake-claude-dump.json");
     const isolatedFinishGate = join(isolatedHome, "fake-claude-finish-gate");
@@ -3492,7 +3492,7 @@ describe("harness HTTP API", () => {
     const section = `Park machine ${requestId.slice(0, 8)}`;
     // The main fixture runs the production ceiling (minutes); this test boots its own server with a seconds-scale cap.
     const isolatedHome = mkdtempSync(join(tmpdir(), "dusk-computer-wait-park-"));
-    const isolatedData = join(isolatedHome, ".duskbot");
+    const isolatedData = join(isolatedHome, ".silas");
     const isolatedStatic = join(isolatedHome, "static");
     const isolatedPort = await freePortBlock([0, 1]);
     mkdirSync(join(isolatedStatic, "assets"), { recursive: true });
@@ -3681,7 +3681,7 @@ describe("harness HTTP API", () => {
     const section = `Park goal machine ${requestId.slice(0, 8)}`;
     // An isolated server with a seconds-scale computer wait ceiling, plus scripted coordinator replies.
     const isolatedHome = mkdtempSync(join(tmpdir(), "dusk-computer-wait-goal-"));
-    const isolatedData = join(isolatedHome, ".duskbot");
+    const isolatedData = join(isolatedHome, ".silas");
     const isolatedStatic = join(isolatedHome, "static");
     const isolatedPort = await freePortBlock([0, 1]);
     const leadReplies = [
@@ -4806,7 +4806,7 @@ describe("harness HTTP API", () => {
 
   it("carries a Full bot's access across engines silently, and keeps Custom bots on Codex", async () => {
     const isolatedHome = mkdtempSync(join(tmpdir(), "dusk-trusted-mode-model-"));
-    const isolatedData = join(isolatedHome, ".duskbot");
+    const isolatedData = join(isolatedHome, ".silas");
     const isolatedStatic = join(isolatedHome, "static");
     const isolatedPort = await freePortBlock([0, 1]);
     mkdirSync(join(isolatedStatic, "assets"), { recursive: true });
@@ -6014,7 +6014,7 @@ describe("harness HTTP API", () => {
 
   it("keeps credential-card ownership stable while an encrypted phone save is in flight", async () => {
     const isolatedHome = mkdtempSync(join(tmpdir(), "dusk-phone-secret-races-"));
-    const isolatedData = join(isolatedHome, ".duskbot");
+    const isolatedData = join(isolatedHome, ".silas");
     const isolatedStatic = join(isolatedHome, "static");
     const isolatedGate = join(isolatedHome, "credential-gate");
     const isolatedPort = await freePortBlock([0, 1]);
@@ -9238,7 +9238,7 @@ describe("harness HTTP API", () => {
   }, 60_000);
   it("reconciles a committed crash-stale bot reference before ACK and profile-id reuse", async () => {
     const isolatedHome = mkdtempSync(join(tmpdir(), "dusk-browser-cleanup-restart-"));
-    const isolatedData = join(isolatedHome, ".duskbot");
+    const isolatedData = join(isolatedHome, ".silas");
     const isolatedStatic = join(isolatedHome, "static");
     const isolatedPort = await freePortBlock([0, 1]);
     mkdirSync(join(isolatedStatic, "assets"), { recursive: true });

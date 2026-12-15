@@ -202,7 +202,7 @@ describe("routine comms e2e on the job runtime (fake ACP fleet)", () => {
     }
     const antigravityProfile = join(
       home,
-      ".duskbot",
+      ".silas",
       "providers",
       "antigravity",
       createHash("sha256").update("geminiAsker").digest("hex"),
