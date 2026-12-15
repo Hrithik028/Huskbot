@@ -187,9 +187,9 @@ beforeAll(async () => {
   home = mkdtempSync(join(tmpdir(), "dusk-post-to-room-"));
   fakeClaudeDump = join(home, "fake-claude-dump.json");
   mentionerDump = join(home, "mentioner-dump.json");
-  mkdirSync(join(home, ".duskbot"), { recursive: true });
+  mkdirSync(join(home, ".silas"), { recursive: true });
   writeFileSync(
-    join(home, ".duskbot", "config.json"),
+    join(home, ".silas", "config.json"),
     JSON.stringify({
       features: { llmThreadTitles: false },
       instances: {
@@ -282,7 +282,7 @@ describe("peer comms from a room turn", () => {
     expect(receipts[0]).toMatchObject({ botId: helper.id, outcome: "queued" });
     const requestId = str(field(receipts[0] as Record<string, unknown>, "requestId"));
 
-    const rows = readHandoffs(join(home, ".duskbot"));
+    const rows = readHandoffs(join(home, ".silas"));
     expect(rows.find((node) => node.id === requestId)).toMatchObject({
       botId: helper.id, groupId: room.id, threadId: room.threadId, mode: "consult", reply: "resume", text: "what is the status?", status: "queued",
     });
@@ -410,8 +410,8 @@ describe("list_rooms discovery", () => {
     });
     expect(asked.status, JSON.stringify(asked.body)).toBe(200);
     const requestId = str(field((Array.isArray(asked.body.receipts) ? asked.body.receipts : [])[0] as Record<string, unknown>, "requestId"));
-    await expect.poll(() => readHandoffs(join(home, ".duskbot")).find((node) => node.id === requestId)?.status, { timeout: 15_000 }).toBe("completed");
-    expect(readHandoffs(join(home, ".duskbot")).find((node) => node.id === requestId)?.threadId, "one chat per bot: a consultation runs in the teammate's own chat").toBe(b.threadId);
+    await expect.poll(() => readHandoffs(join(home, ".silas")).find((node) => node.id === requestId)?.status, { timeout: 15_000 }).toBe("completed");
+    expect(readHandoffs(join(home, ".silas")).find((node) => node.id === requestId)?.threadId, "one chat per bot: a consultation runs in the teammate's own chat").toBe(b.threadId);
 
     const listed = await internal("GET", `/api/internal/rooms?fromBotId=${a.id}&fromThreadId=${a.threadId}`);
     const rooms = Array.isArray(listed.body.rooms) ? listed.body.rooms : [];

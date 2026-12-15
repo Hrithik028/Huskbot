@@ -16,7 +16,7 @@ const marker = join(home, "the-engine-ran");
 afterAll(async () => { rmSync(join(installed, "..", ".."), { recursive: true, force: true }); await removeTempDir(home); });
 
 it("a test fixture that would launch a real engine CLI stops at its first attempt, before any runs", async () => {
-  const dataDir = join(home, ".duskbot");
+  const dataDir = join(home, ".silas");
   mkdirSync(dataDir, { recursive: true });
   mkdirSync(installed, { recursive: true });
   // the read-only probes (version, help, sign-in status) may run; anything else leaves the mark

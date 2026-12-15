@@ -331,7 +331,7 @@ export function createStartupScreen({
     width: W, height: H, resizable: false, maximizable: false,
     fullscreenable: false, frame: false,
     backgroundColor: dark ? THEMES.dark.bg : THEMES.light.bg, show: false, icon: iconPath,
-    title: "dusk bot", autoHideMenuBar: true,
+    title: "Silas", autoHideMenuBar: true,
     webPreferences: {
       contextIsolation: true, sandbox: true, nodeIntegration: false,
       preload: fileURLToPath(new URL("./startup-screen-preload.cjs", import.meta.url)),

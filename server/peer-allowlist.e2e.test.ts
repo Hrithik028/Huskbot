@@ -45,7 +45,7 @@ const fixture = (displayName: string, dump?: string) => ({
 
 beforeAll(async () => {
   home = mkdtempSync(join(tmpdir(), "dusk-peer-allowlist-"));
-  const data = join(home, ".duskbot");
+  const data = join(home, ".silas");
   const staticDir = join(home, "static");
   mkdirSync(data, { recursive: true });
   mkdirSync(staticDir, { recursive: true });

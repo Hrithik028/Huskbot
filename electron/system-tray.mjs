@@ -20,7 +20,7 @@ export function createSystemTray({ Tray, Menu, nativeImage, resourcesDir, platfo
     win.focus();
     return true;
   };
-  tray.setToolTip("dusk bot");
+  tray.setToolTip("Silas");
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: "Open dusk bot", click: show },
     { type: "separator" },

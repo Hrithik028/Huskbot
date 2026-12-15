@@ -12,7 +12,7 @@ export const TRACE_FILE = "ambient-trace.log";
 export function traceFolder(platform = process.platform, logs = null, env = process.env) {
   // a dev or test run: its own logs folder (dev-log-dir.mjs), never the installed app's
   if (env.DUSK_LOG_DIR) return env.DUSK_LOG_DIR;
-  return platform === "darwin" ? join(homedir(), "Library", "Logs", "Dusk Bot") : logs ?? join(homedir(), ".duskbot", "logs");
+  return platform === "darwin" ? join(homedir(), "Library", "Logs", "Silas") : logs ?? join(homedir(), ".silas", "logs");
 }
 
 /** Whether tracing is on: the environment, or the person's prefs file. */

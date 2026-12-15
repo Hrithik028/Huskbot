@@ -17,7 +17,7 @@ const setup = () => ({ dataDir, serverHome: home, audienceOf: (threadId: string)
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), "dusk-engine-homes-"));
   home = join(root, "home");
-  dataDir = join(home, ".duskbot");
+  dataDir = join(home, ".silas");
   mkdirSync(join(home, ".claude"), { recursive: true });
   writeFileSync(join(home, ".claude", ".credentials.json"), JSON.stringify({ claudeAiOauth: { accessToken: "tok-1" } }));
 });

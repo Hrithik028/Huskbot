@@ -11,9 +11,9 @@ test("electron folder sits beside the installed app's", () => {
   assert.equal(devUserDataDir("/Users/p/Library/Application Support/duskbot-dev"), "/Users/p/Library/Application Support/duskbot-dev");
 });
 
-test("data folder: an explicit one wins, else ~/.duskbot-dev, never ~/.duskbot", () => {
-  assert.equal(devDataDir({}, "/Users/p"), join("/Users/p/.duskbot-dev"));
-  assert.equal(devDataDir({ DUSK_DATA_DIR: "" }, "/Users/p"), join("/Users/p/.duskbot-dev"));
+test("data folder: an explicit one wins, else ~/.silas-dev, never ~/.silas", () => {
+  assert.equal(devDataDir({}, "/Users/p"), join("/Users/p/.silas-dev"));
+  assert.equal(devDataDir({ DUSK_DATA_DIR: "" }, "/Users/p"), join("/Users/p/.silas-dev"));
   assert.equal(devDataDir({ DUSK_DATA_DIR: "/t/d" }, "/Users/p"), "/t/d");
 });
 

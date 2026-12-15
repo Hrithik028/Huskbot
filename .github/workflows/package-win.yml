@@ -131,6 +131,6 @@ jobs:
           name: windows-installer
           path: |
             release/*.exe
-            release/DuskBot-*-win-x64.zip
+            release/Silas-*-win-x64.zip
           if-no-files-found: error
           retention-days: 14

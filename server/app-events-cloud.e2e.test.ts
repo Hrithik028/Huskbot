@@ -50,7 +50,7 @@ beforeAll(async () => {
   vi.spyOn(console, "warn").mockImplementation(() => {});
   broker = await startBrokerFake();
   home = mkdtempSync(join(tmpdir(), "dusk-app-events-cloud-"));
-  const dataDir = join(home, ".duskbot");
+  const dataDir = join(home, ".silas");
   mkdirSync(dataDir, { recursive: true });
   writeFileSync(join(dataDir, "config.json"), JSON.stringify({
     instances: { claude: { driver: "claudeAgent", displayName: "Fixture", config: { cli: join(SERVER_DIR, "testing", "fake-claude-cli.ts") } } },

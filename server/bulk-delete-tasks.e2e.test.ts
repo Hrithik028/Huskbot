@@ -49,10 +49,10 @@ posixOnly("bulk delete tasks e2e", () => {
   beforeAll(async () => {
     chmodSync(FAKE_CLAUDE, 0o755);
     home = mkdtempSync(join(tmpdir(), "dusk-bulk-delete-"));
-    mkdirSync(join(home, ".duskbot"), { recursive: true });
+    mkdirSync(join(home, ".silas"), { recursive: true });
     finishGate = join(home, "finish-turn.gate");
     writeFileSync(
-      join(home, ".duskbot", "config.json"),
+      join(home, ".silas", "config.json"),
       JSON.stringify({
         instances: {
           claudeSlow: {

@@ -34,18 +34,18 @@ test("never adopts OpenMausBot's folders: the data and companion folders are alw
   fs.mkdirSync(path.join(home, LEGACY.dataDirName));
   fs.writeFileSync(path.join(home, LEGACY.dataDirName, "bots.json"), "[]");
   fs.mkdirSync(path.join(home, LEGACY.companionDirName));
-  assert.equal(defaultDataDir(home), path.join(home, ".duskbot"));
-  assert.equal(dataDirFor(undefined, home), path.join(home, ".duskbot"));
-  assert.equal(defaultCompanionDir(home), path.join(home, ".duskbot-companion"));
+  assert.equal(defaultDataDir(home), path.join(home, ".silas"));
+  assert.equal(dataDirFor(undefined, home), path.join(home, ".silas"));
+  assert.equal(defaultCompanionDir(home), path.join(home, ".silas-companion"));
   assert.ok(fs.existsSync(path.join(home, LEGACY.dataDirName, "bots.json")), "the old folder is left as it was");
-  assert.ok(!fs.existsSync(path.join(home, ".duskbot")), "nothing is copied in");
+  assert.ok(!fs.existsSync(path.join(home, ".silas")), "nothing is copied in");
 });
 
 test("a new folder that already holds data wins, and the old one is left as it was", (t) => {
   const dir = home(t);
   write(path.join(dir, LEGACY.dataDirName, "config.json"), "old");
-  write(path.join(dir, ".duskbot", "config.json"), "new");
-  assert.equal(defaultDataDir(dir), path.join(dir, ".duskbot"));
+  write(path.join(dir, ".silas", "config.json"), "new");
+  assert.equal(defaultDataDir(dir), path.join(dir, ".silas"));
   assert.equal(fs.readFileSync(path.join(dir, LEGACY.dataDirName, "config.json"), "utf8"), "old");
   assert.ok(!fs.lstatSync(path.join(dir, LEGACY.dataDirName)).isSymbolicLink());
 });

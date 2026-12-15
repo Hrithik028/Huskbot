@@ -16,7 +16,7 @@ const available = detection.box === "bwrap" && detection.tools !== null;
 const root = mkdtempSync(join(tmpdir(), "dusk-box-jobs-"));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
-const home = join(root, "home"), dataDir = join(home, ".duskbot");
+const home = join(root, "home"), dataDir = join(home, ".silas");
 const lines = (path: string) => { try { return readFileSync(path, "utf8").split("\n").filter(Boolean).length; } catch { return 0; } };
 
 describe.skipIf(!available)(`background jobs in a real box (${available ? "bubblewrap works here" : `skipped: ${detection.reason}`})`, () => {

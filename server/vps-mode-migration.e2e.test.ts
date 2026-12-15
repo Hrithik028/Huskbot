@@ -33,8 +33,8 @@ async function boot(home: string): Promise<ChildProcess> {
 function freshHome(config: object): { home: string; configFile: string } {
   const home = mkdtempSync(join(tmpdir(), "dusk-vps-mode-"));
   homes.push(home);
-  mkdirSync(join(home, ".duskbot"), { recursive: true });
-  const configFile = join(home, ".duskbot", "config.json");
+  mkdirSync(join(home, ".silas"), { recursive: true });
+  const configFile = join(home, ".silas", "config.json");
   writeFileSync(configFile, JSON.stringify(config));
   return { home, configFile };
 }

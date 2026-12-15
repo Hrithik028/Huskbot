@@ -217,24 +217,27 @@ export function migrateLegacyDir(next, old, { fs = node("node:fs"), markers = []
   return next;
 }
 
+/** Silas keeps its own data folder, never Dusk Bot's ~/.duskbot, so the two apps never share bots or chats */
+export const DATA_DIR_NAME = ".silas";
+
 /** the data folder in `home`, moved from its old name on first use */
 // never adopts another app's folder (OpenMausBot's ~/.openmausbot): its chats are brought in only when the person asks
 export function defaultDataDir(home, _options = {}) {
-  return join(home, ".duskbot");
+  return join(home, DATA_DIR_NAME);
 }
 
 /** the data folder a setting names, or the default; a setting naming the default (a container image's) moves the old one too */
 export function dataDirFor(configured, home, options = {}) {
-  return !configured || configured === join(home, ".duskbot") ? defaultDataDir(home, options) : configured;
+  return !configured || configured === join(home, DATA_DIR_NAME) ? defaultDataDir(home, options) : configured;
 }
 
 /** the companion's folder in `home`, moved from its old name on first use */
 export function defaultCompanionDir(home, _options = {}) {
-  return join(home, ".duskbot-companion");
+  return join(home, `${DATA_DIR_NAME}-companion`);
 }
 
 /** a data folder's name, old or new, for lists that keep the bots and syncs out of it */
-export const DATA_DIR_NAMES = Object.freeze([".duskbot", LEGACY.dataDirName]);
+export const DATA_DIR_NAMES = Object.freeze([DATA_DIR_NAME, ".duskbot", LEGACY.dataDirName]);
 
 /**
  * electron's own folder (userData) under its old name, copied once to the new one before electron opens it. a copy, not

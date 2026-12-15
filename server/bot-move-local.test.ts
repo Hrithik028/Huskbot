@@ -250,7 +250,7 @@ describe("dusk bot's older builds", () => {
     const home = newHome();
     const secrets = plantOpenMausBot(home);
     const machine = machineAt(home);
-    const app = lookForBots(machine, { dataDir: join(home, ".duskbot") }).apps[0]!;
+    const app = lookForBots(machine, { dataDir: join(home, ".silas") }).apps[0]!;
     expect(app).toMatchObject({ source: "openmausbot", app: "your earlier dusk bot", where: "~/.openmausbot" });
     expect(app.bots).toHaveLength(1);
     expect(app.bots[0]).toMatchObject({ name: "Ledger", title: "Bookkeeper", color: "teal", instructions: "You track every expense and flag anything odd." });
@@ -274,7 +274,7 @@ describe("dusk bot's older builds", () => {
     const home = newHome();
     putter(home)(".openmausbot/bots.json", "[{");
     writeFileSync(join(home, ".openmausbot", "routines.json"), "{");
-    expect(lookForBots(machineAt(home), { dataDir: join(home, ".duskbot") }).apps).toEqual([]);
+    expect(lookForBots(machineAt(home), { dataDir: join(home, ".silas") }).apps).toEqual([]);
   });
 });
 

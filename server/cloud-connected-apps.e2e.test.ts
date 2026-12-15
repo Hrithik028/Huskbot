@@ -125,7 +125,7 @@ beforeAll(async () => {
   brokerUrl = `http://127.0.0.1:${(broker.address() as AddressInfo).port}`;
 
   home = mkdtempSync(join(tmpdir(), "dusk-cloud-connected-apps-"));
-  dataDir = join(home, ".duskbot");
+  dataDir = join(home, ".silas");
   mkdirSync(dataDir, { recursive: true });
   const cli = join(home, "fixture-claude.mjs");
   writeFileSync(cli, `#!/usr/bin/env node

@@ -42,7 +42,7 @@ async function installation() {
   };
   /** Every bot found, moved unless a bot here already carries its package id: the check the app makes before moving. */
   const moveAll = (fixtureHome: string) => {
-    const look = lookForBots({ ...thisMachine(), home: fixtureHome, platform: "darwin", env: {} }, { dataDir: join(home, ".duskbot") });
+    const look = lookForBots({ ...thisMachine(), home: fixtureHome, platform: "darwin", env: {} }, { dataDir: join(home, ".silas") });
     const added: string[] = [];
     const facts: string[] = [];
     for (const app of look.apps) {

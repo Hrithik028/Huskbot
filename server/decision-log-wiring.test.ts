@@ -99,9 +99,9 @@ posixOnly("authorization decisions are logged", () => {
   beforeAll(async () => {
     chmodSync(FAKE_CLI, 0o755);
     home = mkdtempSync(join(tmpdir(), "dusk-decisions-e2e-"));
-    mkdirSync(join(home, ".duskbot"), { recursive: true });
+    mkdirSync(join(home, ".silas"), { recursive: true });
     writeFileSync(
-      join(home, ".duskbot", "config.json"),
+      join(home, ".silas", "config.json"),
       JSON.stringify({
         instances: {
           grok: {

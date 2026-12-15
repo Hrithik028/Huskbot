@@ -163,7 +163,7 @@ describe("Muse Code's process", () => {
   it.skipIf(process.platform === "win32")("starts through the shared launcher, in the conversation's engine home, and stops with the instance", async () => {
     const { cli, log } = fakeMuse();
     const home = join(root, "home");
-    const dataDir = join(home, ".duskbot");
+    const dataDir = join(home, ".silas");
     mkdirSync(dataDir, { recursive: true });
     engineHomes.start({ dataDir, serverHome: home, audienceOf: () => "member:p_bob", threads: () => [], log: () => {} });
     const spawned = vi.spyOn(procs, "spawnCli");

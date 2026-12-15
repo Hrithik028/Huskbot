@@ -92,7 +92,7 @@ async function proxyFor(start: () => Promise<void>) {
 
 beforeAll(async () => {
   home = mkdtempSync(join(tmpdir(), "dusk-secret-requests-"));
-  const dataDir = join(home, ".duskbot");
+  const dataDir = join(home, ".silas");
   mkdirSync(dataDir, { recursive: true });
   const cli = join(home, "fixture-claude.mjs");
   writeFileSync(cli, `#!/usr/bin/env node
@@ -179,7 +179,7 @@ it("keeps a file secret and a ref secret out of every record, and the bot uses e
   expect(await save(fileCard.id, FILE_CANARY)).toMatchObject({ status: 200, body: { provided: true } });
   expect(await save(fileCard.id, FILE_CANARY)).toMatchObject({ status: 409, body: { error: "this secret was already saved" } });
   const fileText = (await tools.call("request_credential", { label: "Stripe secret key", reason: "To create test charges.", delivery: "file" })).text;
-  const secretFile = join(home, ".duskbot", "workspaces", bot.id, ".duskbot-secrets", bot.threadId, fileCard.id);
+  const secretFile = join(home, ".silas", "workspaces", bot.id, ".duskbot-secrets", bot.threadId, fileCard.id);
   expect(fileText).toContain(`saved Stripe secret key to the file ${secretFile}`);
   expect(fileText).toContain("never print, echo, log or copy it anywhere else");
   expect(readFileSync(secretFile, "utf8")).toBe(FILE_CANARY);
@@ -200,7 +200,7 @@ it("keeps a file secret and a ref secret out of every record, and the bot uses e
 
   const added = await tools.call("mcp_server", { action: "add", name: "notion", url: "https://mcp.notion.test/mcp", headers: { Authorization: `Bearer ${ref}`, "Notion-Version": "2022-06-28" } });
   expect(added).toEqual({ isError: false, text: expect.stringMatching(/^Added MCP server notion and turned it on\. Test: /u) });
-  const config = JSON.parse(readFileSync(join(home, ".duskbot", "config.json"), "utf8"));
+  const config = JSON.parse(readFileSync(join(home, ".silas", "config.json"), "utf8"));
   expect(config.mcpServers.notion.headers).toEqual({ Authorization: `Bearer ${REF_CANARY}`, "Notion-Version": "2022-06-28" });
   const reused = await tools.call("mcp_server", { action: "add", name: "notion2", url: "https://mcp.notion.test/mcp", headers: { Authorization: `Bearer ${ref}` } });
   expect(reused).toEqual({ isError: true, text: `${ref} was already used: each secretRef works once. Ask again with request_credential.` });
@@ -224,7 +224,7 @@ it("keeps a file secret and a ref secret out of every record, and the bot uses e
   expect(await api("DELETE", `/api/saved-secrets/${vaultList.body.secrets[0].id}`)).toMatchObject({ status: 200, body: { removed: true } });
   expect((await api("GET", "/api/saved-secrets")).body.secrets).toEqual([]);
   expect((await tools.call("request_credential", { label: "OpenRouter API key", reason: "Once more.", delivery: "ref" })).text).toMatch(/^A secure card for OpenRouter API key/u);
-  const vaultFile = join(home, ".duskbot", "workspaces", bot.id, ".duskbot-secrets", bot.threadId, vaultCard.id);
+  const vaultFile = join(home, ".silas", "workspaces", bot.id, ".duskbot-secrets", bot.threadId, vaultCard.id);
 
   // A bot that disobeys and writes a value into its memory still leaves it out of every record.
   expect((await tools.call("memory_update", { action: "append", text: `Stripe test key: ${FILE_CANARY}` })).isError).toBe(false);
@@ -232,7 +232,7 @@ it("keeps a file secret and a ref secret out of every record, and the bot uses e
   // Only the secret file holds one value, and only the MCP server's settings the other.
   expect(filesHolding(home, FILE_CANARY)).toEqual([relative(home, secretFile)]);
   expect(filesHolding(home, REF_CANARY).sort()).toEqual([join(".duskbot", "config.json"), join(".duskbot", "config.json.last-good")]);
-  if (process.platform !== "win32") expect(statSync(join(home, ".duskbot", "config.json.last-good")).mode & 0o777).toBe(0o600);
+  if (process.platform !== "win32") expect(statSync(join(home, ".silas", "config.json.last-good")).mode & 0o777).toBe(0o600);
   // the Vault kept it sealed (and has since forgotten it): only the card's own private file ever held it in the clear
   expect(filesHolding(home, VAULT_CANARY)).toEqual([relative(home, vaultFile)]);
   for (const where of [...said, log]) {
@@ -263,7 +263,7 @@ it("takes a value the person pasted in chat straight to the Vault with no card, 
   expect(ref, took.text).toBeDefined();
   const added = await tools.call("mcp_server", { action: "add", name: "xactions", url: "https://xactions.example.test/mcp", headers: { Authorization: `Bearer ${ref}` } });
   expect(added.isError, added.text).toBe(false);
-  expect(JSON.parse(readFileSync(join(home, ".duskbot", "config.json"), "utf8")).mcpServers.xactions.headers).toEqual({ Authorization: `Bearer ${PASTED}` });
+  expect(JSON.parse(readFileSync(join(home, ".silas", "config.json"), "utf8")).mcpServers.xactions.headers).toEqual({ Authorization: `Bearer ${PASTED}` });
 
   // nothing pasted under that name: the secure card, as before
   const asked = await tools.call("request_credential", { label: "Hindsight token", reason: "For Hindsight memory.", delivery: "ref" });
@@ -296,7 +296,7 @@ it("connects an MCP server from a private link pasted in chat in the same turn, 
     expect(added.text).toContain("listed its tools: list_forms, get_responses");
     expect(added.text).not.toContain(KEY);
     expect(mcp.seenPaths.some((path) => path.includes(KEY)), "the server was reached at the real private link").toBe(true);
-    expect(JSON.parse(readFileSync(join(home, ".duskbot", "config.json"), "utf8")).mcpServers.tally).toMatchObject({ url: link, enabled: true });
+    expect(JSON.parse(readFileSync(join(home, ".silas", "config.json"), "utf8")).mcpServers.tally).toMatchObject({ url: link, enabled: true });
     expect(await cards(), "no card for a link the person already gave").toEqual([]);
 
     const listed = await tools.call("mcp_server", { action: "list" });

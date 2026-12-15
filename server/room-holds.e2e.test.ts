@@ -49,7 +49,7 @@ const fixture = (displayName: string, environment: Record<string, string>) => ({
 
 beforeAll(async () => {
   home = mkdtempSync(join(tmpdir(), "dusk-room-holds-"));
-  data = join(home, ".duskbot");
+  data = join(home, ".silas");
   const staticDir = join(home, "static");
   mkdirSync(data, { recursive: true });
   mkdirSync(join(staticDir, "assets"), { recursive: true });

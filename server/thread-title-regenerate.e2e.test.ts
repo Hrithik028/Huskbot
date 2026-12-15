@@ -39,7 +39,7 @@ const taskTitle = async (botId: string, threadId: string): Promise<string | unde
 
 beforeAll(async () => {
   home = mkdtempSync(join(tmpdir(), "dusk-regenerate-title-"));
-  const data = join(home, ".duskbot");
+  const data = join(home, ".silas");
   const staticDir = join(home, "static");
   mkdirSync(data, { recursive: true });
   mkdirSync(join(staticDir, "assets"), { recursive: true });

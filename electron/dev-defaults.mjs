@@ -10,9 +10,9 @@ export function devUserDataDir(userData) {
   return basename(userData).endsWith("-dev") ? userData : join(dirname(userData), `${basename(userData)}-dev`);
 }
 
-/** The dev app's data folder: DUSK_DATA_DIR if set, else ~/.duskbot-dev, never the installed app's ~/.duskbot. */
+/** The dev app's data folder: DUSK_DATA_DIR if set, else ~/.silas-dev, never the installed app's ~/.silas. */
 export function devDataDir(env, home) {
-  return env.DUSK_DATA_DIR || join(home, ".duskbot-dev");
+  return env.DUSK_DATA_DIR || join(home, ".silas-dev");
 }
 
 /** DUSK_PORT if set; 8799 while it is free; else the first free pair (harness, webhook) from 8819. */

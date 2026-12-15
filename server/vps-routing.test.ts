@@ -197,7 +197,7 @@ posixOnly("VPS turn routing e2e (fake ACP fleet + fake docker over SSH)", () => 
   beforeAll(async () => {
     chmodSync(FAKE_CLI, 0o755);
     home = mkdtempSync(join(tmpdir(), "dusk-vps-routing-"));
-    mkdirSync(join(home, ".duskbot"), { recursive: true });
+    mkdirSync(join(home, ".silas"), { recursive: true });
     const fakeBin = join(home, "fakebin");
     mkdirSync(fakeBin, { recursive: true });
     gateFile = join(home, "turn.gate");
@@ -227,7 +227,7 @@ createServer(socket => socket.end()).listen(port, '127.0.0.1');
     writeFileSync(dockerLog, "");
 
     writeFileSync(
-      join(home, ".duskbot", "config.json"),
+      join(home, ".silas", "config.json"),
       JSON.stringify({
         // the echo engine repeats its prompt, and the warm style's "You're right" example would make every turn carry on
         talkingStyle: "casual",
@@ -303,7 +303,7 @@ createServer(socket => socket.end()).listen(port, '127.0.0.1');
   });
 
   it("routes a fresh install's Auto and cloud bots to one workspace computer whose screens wake on demand", async () => {
-    expect(JSON.parse(readFileSync(join(home, ".duskbot", "config.json"), "utf8")).vps).toEqual({ mode: "shared" });
+    expect(JSON.parse(readFileSync(join(home, ".silas", "config.json"), "utf8")).vps).toEqual({ mode: "shared" });
     expect((await api("PUT", "/api/config", { vps: { sshAlias: "production-vps" } })).status).toBe(200);
     const auto = (await api("POST", "/api/bots")).body.bot;
     const cloud = (await api("POST", "/api/bots")).body.bot;

@@ -35,7 +35,7 @@ export function wakeAsked(output: string): boolean | undefined {
 
 const SANDBOX_EXEC = "/usr/bin/sandbox-exec";
 /** Under HOME: what a script check may never read. */
-const PRIVATE_READS = [".ssh", ".gnupg", ".aws", ".config/duskbot", ".duskbot", ".netrc", "Library/Keychains", "Library/Cookies"];
+const PRIVATE_READS = [".ssh", ".gnupg", ".aws", ".config/duskbot", ".duskbot", ".silas", ".netrc", "Library/Keychains", "Library/Cookies"];
 const quoted = (path: string) => JSON.stringify(path);
 
 /** The macOS sandbox profile (sandbox-exec, Seatbelt SBPL): everything allowed but writes outside `scratch` and reads

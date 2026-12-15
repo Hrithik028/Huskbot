@@ -63,7 +63,7 @@ posixOnly("work digest e2e (every fake engine)", () => {
   beforeAll(async () => {
     for (const e of ENGINES) chmodSync(fake(e.cli), 0o755);
     home = mkdtempSync(join(tmpdir(), "dusk-digest-e2e-"));
-    mkdirSync(join(home, ".duskbot"), { recursive: true });
+    mkdirSync(join(home, ".silas"), { recursive: true });
     const instances: Record<string, unknown> = {};
     for (const e of ENGINES) {
       instances[e.id] = { driver: e.driver, environment: e.env, config: { cli: fake(e.cli), fullAuto: true } };
@@ -82,7 +82,7 @@ posixOnly("work digest e2e (every fake engine)", () => {
     };
     // the echo fakes repeat the whole prompt, and warm's "You're right" example would read as an
     // agreed correction and start a carry-on turn; casual has no such line
-    writeFileSync(join(home, ".duskbot", "config.json"), JSON.stringify({ instances, talkingStyle: "casual" }));
+    writeFileSync(join(home, ".silas", "config.json"), JSON.stringify({ instances, talkingStyle: "casual" }));
 
     const env: NodeJS.ProcessEnv = { HOME: home, USERPROFILE: home, DUSK_PORT: String(PORT) };
     if (process.env.PATH) env.PATH = process.env.PATH;

@@ -40,7 +40,7 @@ const messages = async (threadId: string): Promise<Array<{ role: string; kind: s
 
 beforeAll(async () => {
   home = mkdtempSync(join(tmpdir(), "dusk-bot-intro-"));
-  const data = join(home, ".duskbot");
+  const data = join(home, ".silas");
   const staticDir = join(home, "static");
   mkdirSync(data, { recursive: true });
   mkdirSync(join(staticDir, "assets"), { recursive: true });

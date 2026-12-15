@@ -68,7 +68,7 @@ export function withoutEchoedPrompt(text: string): string {
 }
 
 /** dusk bot's own words for a failed turn, an engine's internal error, or a bot's private folder. */
-const ERROR_DUMP = /\bBot failed to respond\b|\bInternal error: ['"]|[\\/]\.duskbot[\\/](?:workspaces|bots)[\\/]/i;
+const ERROR_DUMP = /\bBot failed to respond\b|\bInternal error: ['"]|[\\/]\.(?:silas|duskbot)[\\/](?:workspaces|bots)[\\/]/i;
 
 /** Security invariant: text bound for a conversation outside dusk bot (another app's chat, a mail, a caller) is never a
  * failure report, an engine error or the bot's system prompt; a send carrying one is dropped. */

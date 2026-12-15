@@ -100,7 +100,7 @@ beforeAll(async () => {
   relayUrl = `${stubBase}${RELAY_PATH}`;
 
   home = mkdtempSync(join(tmpdir(), "dusk-decider-included-"));
-  data = join(home, ".duskbot");
+  data = join(home, ".silas");
   mkdirSync(data, { recursive: true });
   engineDump = join(home, "engine-dump.json");
   writeFileSync(join(data, "config.json"), JSON.stringify({

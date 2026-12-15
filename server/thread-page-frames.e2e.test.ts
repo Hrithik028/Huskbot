@@ -64,7 +64,7 @@ describe("transcript pages on bot and room frames", () => {
 
   beforeAll(async () => {
     home = mkdtempSync(join(tmpdir(), "dusk-thread-page-frames-"));
-    const data = join(home, ".duskbot");
+    const data = join(home, ".silas");
     mkdirSync(data, { recursive: true });
     // one deliberately unknown driver: no engine CLI runs, nothing answers
     writeFileSync(join(data, "config.json"), JSON.stringify({

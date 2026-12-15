@@ -49,8 +49,8 @@ function harness(label: string, serverEnv: Record<string, string>, instanceEnv: 
   beforeAll(async () => {
     chmodSync(FAKE_CLAUDE, 0o755);
     home = mkdtempSync(join(tmpdir(), `dusk-hooks-${label}-`));
-    mkdirSync(join(home, ".duskbot"), { recursive: true });
-    writeFileSync(join(home, ".duskbot", "config.json"), JSON.stringify({
+    mkdirSync(join(home, ".silas"), { recursive: true });
+    writeFileSync(join(home, ".silas", "config.json"), JSON.stringify({
       instances: {
         claude: {
           driver: "claudeAgent",

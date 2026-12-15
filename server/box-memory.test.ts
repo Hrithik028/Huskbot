@@ -35,7 +35,7 @@ describe("the container's server command", () => {
       env: { DUSK_DATA_DIR: join("/srv", "dusk"), DUSK_PORT: "8799", DUSK_SERVER_COMPILE_CACHE: join("/srv", "dusk", "cache", "node-compile") },
     });
     expect(serverCommand(here, {}, { exists: () => true, box: small }).env.DUSK_SERVER_COMPILE_CACHE)
-      .toBe(join(homedir(), ".duskbot", "cache", "node-compile"));
+      .toBe(join(homedir(), ".silas", "cache", "node-compile"));
   });
 
   it("runs index.js itself without the bootstrap, and leaves the heap alone without a limit or when NODE_OPTIONS sizes it", () => {

@@ -21,7 +21,7 @@ test("server fails: the page says so in plain words with Try again and a way to 
 test("an unknown reason reads as the timeout, and Try again shows a starting page", () => {
   assert.ok(html(buildErrorPage({ reason: "nope", logDir: "/l" })).includes(SERVER_FAILURES.timeout.replace(/'/g, "&#39;")));
   const starting = html(buildErrorPage({ starting: true, logDir: "/l" }));
-  assert.match(starting, /Starting dusk bot again…/);
+  assert.match(starting, /Starting Silas again…/);
   assert.doesNotMatch(starting, /Try again/);
 });
 

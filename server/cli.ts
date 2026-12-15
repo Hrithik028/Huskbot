@@ -1,4 +1,4 @@
-import { dataDirFor, isOwnAppId } from "../electron/legacy-names.mjs";
+import { dataDirFor, defaultDataDir, isOwnAppId } from "../electron/legacy-names.mjs";
 import { spawn, type ChildProcess } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync } from "node:fs";
@@ -934,7 +934,7 @@ export async function runOnboardingCommand(
     }
     if (options.command === "setup") {
       io.log("\nAll set. Start with: duskbot");
-      if (options.dataDir !== join(homedir(), ".duskbot") || options.port !== 8799) {
+      if (options.dataDir !== defaultDataDir(homedir()) || options.port !== 8799) {
         io.log(`Use the same --data-dir (${options.dataDir}) and --port (${options.port}) options when starting.`);
       }
       return 0;

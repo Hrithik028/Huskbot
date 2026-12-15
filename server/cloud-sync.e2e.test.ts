@@ -55,7 +55,7 @@ async function ownerPairing(): Promise<string> {
 
 beforeAll(async () => {
   home = mkdtempSync(join(tmpdir(), "dusk-cloud-sync-e2e-"));
-  const dataDir = join(home, ".duskbot");
+  const dataDir = join(home, ".silas");
   mkdirSync(dataDir, { recursive: true });
   const cli = join(home, "fixture-claude.mjs");
   writeFileSync(cli, `#!/usr/bin/env node
@@ -170,7 +170,7 @@ it("a bot's turn wakes the desktop, and its new work comes down to Documents/Dus
   const service = desktop(pcHome);
   try {
     await service.pass();
-    const output = join(home, ".duskbot", "task-workspaces", bot.id, bot.threadId);
+    const output = join(home, ".silas", "task-workspaces", bot.id, bot.threadId);
     mkdirSync(output, { recursive: true });
     writeFileSync(join(output, "report.md"), "# Q3");
     const later = new Date(Date.now() + 120_000);

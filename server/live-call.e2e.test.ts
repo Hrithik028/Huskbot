@@ -86,13 +86,13 @@ posixOnly("Live call e2e", () => {
     chmodSync(FAKE_CODEX, 0o755);
     live = await startFakeOpenAiLive();
     home = mkdtempSync(join(tmpdir(), "dusk-live-call-"));
-    mkdirSync(join(home, ".duskbot"), { recursive: true });
+    mkdirSync(join(home, ".silas"), { recursive: true });
     steerGate = join(home, "steer.gate");
     titleRoutes = join(home, "title-routes.json");
     writeFileSync(titleRoutes, JSON.stringify({ "Requests:\nwhat is six times seven": "Times table question" }));
     queueSteerGate = join(home, "queue-steer.gate");
     writeFileSync(
-      join(home, ".duskbot", "config.json"),
+      join(home, ".silas", "config.json"),
       JSON.stringify({
         instances: {
           claude: {
@@ -637,7 +637,7 @@ posixOnly("Live call on the person's Cloud", () => {
     chmodSync(FAKE_CLAUDE, 0o755);
     live = await startFakeOpenAiLive();
     home = mkdtempSync(join(tmpdir(), "dusk-live-cloud-"));
-    const dataDir = join(home, ".duskbot");
+    const dataDir = join(home, ".silas");
     mkdirSync(dataDir, { recursive: true });
     writeFileSync(join(dataDir, "config.json"), JSON.stringify({
       instances: {
@@ -758,7 +758,7 @@ posixOnly("Live calls for everyone, with the person's own OpenAI key", () => {
     chmodSync(FAKE_CLAUDE, 0o755);
     live = await startFakeOpenAiLive();
     home = mkdtempSync(join(tmpdir(), "dusk-live-byok-"));
-    const dataDir = join(home, ".duskbot");
+    const dataDir = join(home, ".silas");
     mkdirSync(dataDir, { recursive: true });
     writeFileSync(join(dataDir, "config.json"), JSON.stringify({
       instances: {

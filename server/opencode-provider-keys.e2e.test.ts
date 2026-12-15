@@ -64,7 +64,7 @@ const written = (file: string, shape: "document" | "lines" = "document") => {
 
 beforeAll(async () => {
   home = mkdtempSync(join(tmpdir(), "dusk-opencode-keys-"));
-  dataDir = join(home, ".duskbot");
+  dataDir = join(home, ".silas");
   mkdirSync(dataDir, { recursive: true });
   dump = join(home, "opencode.json");
   // Only OpenCode: nothing probes a CLI installed on this machine.

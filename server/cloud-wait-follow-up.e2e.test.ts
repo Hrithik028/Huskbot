@@ -49,7 +49,7 @@ const lines = (name: string) => existsSync(file(name)) ? readFileSync(file(name)
 
 beforeAll(async () => {
   home = mkdtempSync(join(tmpdir(), "dusk-cloud-wait-"));
-  dataDir = join(home, ".duskbot");
+  dataDir = join(home, ".silas");
   mkdirSync(dataDir, { recursive: true });
   const claude = file("claude-cli.mjs");
   writeFileSync(claude, `#!/usr/bin/env node

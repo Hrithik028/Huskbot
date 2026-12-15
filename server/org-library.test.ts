@@ -76,7 +76,7 @@ async function installation(from?: string) {
   vi.resetModules();
   vi.stubEnv("HOME", home);
   vi.stubEnv("USERPROFILE", home);
-  vi.stubEnv("DUSK_DATA_DIR", join(home, ".duskbot"));
+  vi.stubEnv("DUSK_DATA_DIR", join(home, ".silas"));
   const { Store } = await import("./store.ts");
   const { RoutineManager } = await import("./routines.ts");
   const skills = await import("./skills.ts");

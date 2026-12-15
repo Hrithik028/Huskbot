@@ -72,7 +72,7 @@ it("starts clean beside an old install: its data folder is left as it was and it
   expect(bots.some((bot) => was.includes(bot.id))).toBe(false);
   expect(bots.find((bot) => bot.id === made.id)).toBeUndefined();
 
-  expect(lstatSync(join(home, ".duskbot")).isDirectory()).toBe(true);
+  expect(lstatSync(join(home, ".silas")).isDirectory()).toBe(true);
   expect(lstatSync(oldData).isSymbolicLink()).toBe(false);
   expect(existsSync(join(oldData, "config.json"))).toBe(true);
 

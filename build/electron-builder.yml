@@ -1,14 +1,18 @@
-appId: bot.dusk.app
-productName: Dusk Bot
+appId: app.silas.desktop
+productName: Silas
 copyright: Copyright © 2026 dusk bot
-artifactName: DuskBot-${version}-${arch}.${ext}
+artifactName: Silas-${version}-${arch}.${ext}
+
+# the packaged package.json names electron's own folder (%APPDATA%\Silas), its single-instance lock and the install
+# folder (%LOCALAPPDATA%\Programs\silas), so Silas never shares them with an installed Dusk Bot
+extraMetadata:
+  name: silas
+  productName: Silas
+  desktopName: app.silas.desktop
 
 protocols:
-  - name: Dusk Bot package install
-    schemes: [duskbot]
-  # links made before the rename (chat history, notifications) still open the app; electron/legacy-names.mjs reads them
-  - name: Dusk Bot links from before the rename
-    schemes: [openmausbot]
+  - name: Silas links
+    schemes: [silas]
 
 publish: null
 
@@ -154,7 +158,7 @@ dmg:
   # ${arch} is load-bearing: without it the x64 dmg silently overwrites
   # the arm64 one when both arches build (this section overrides both the
   # top-level and mac-level artifactName, so it must carry the arch itself)
-  artifactName: DuskBot-${version}-${arch}.dmg
+  artifactName: Silas-${version}-${arch}.dmg
   # x/y are icon centres in points, drawn around by build/dmg/render.mjs.
   # electron-builder 26.15.3 sets the window frame (title bar included) to
   # build/background.png's size and ignores dmg.window whenever a background is
@@ -171,7 +175,7 @@ dmg:
 
 win:
   # the portable zip needs its own name: DuskBot-<version>-x64.zip is the intel mac's updater zip on the same release
-  artifactName: DuskBot-${version}-win-${arch}.${ext}
+  artifactName: Silas-${version}-win-${arch}.${ext}
   target:
     - target: nsis
       arch: x64
@@ -213,7 +217,7 @@ nsis:
   # Versioned, like the .dmg. The README's /latest/download/ button needs a
   # STABLE filename, so ship a second copy named DuskBot-setup.exe on the
   # release — the same trick as Dusk Bot.dmg beside DuskBot-${version}.dmg.
-  artifactName: DuskBot-${version}-setup.${ext}
+  artifactName: Silas-${version}-setup.${ext}
 
 linux:
   target:
@@ -225,7 +229,7 @@ linux:
   # lone 1024px PNG is not indexed by GNOME's hicolor theme on Ubuntu 24.04.
   icon: build/icon.svg
   category: Utility
-  executableName: duskbot
+  executableName: silas
   synopsis: Your own team of AI bots, in a chat app
   description: A local-first chat app for running a team of AI agents.
   maintainer: dusk bot <hello@dusk.bot>
